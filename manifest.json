@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "description": "与 AI 对弈的五子棋游戏",
+  "dir": "ltr",
+  "display": "fullscreen",
+  "name": "五子棋欢乐游戏",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "me.wuziqi",
+  "start_url": "https://me.pkxrwe.cn",
+  "theme_color": "#ffffff"
+}
