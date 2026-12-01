@@ -8,7 +8,7 @@
   "scope": "/",
   "short_name": "me.wuziqi",
   "start_url": "https://me.pkxrwe.cn",
-  "theme_color": "#ffffff"
+  "theme_color": "#ffffff",
   "icons": [
   {
     "src": "icon-192.png",
