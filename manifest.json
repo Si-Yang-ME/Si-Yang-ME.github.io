@@ -1,24 +1,21 @@
 {
-  "background_color": "#f5f5f7",
-  "description": "轻舟浏览器 Qingzhou Browser — 原生 Android 液态玻璃浏览器，GPL-3.0 开源，支持 APK 直接下载。",
+  "background_color": "#f2f2f7",
+  "description": "轻舟浏览器 Qingzhou Browser — 原生 Android 液态玻璃浏览器，GPL-3.0 开源，欧盟 GDPR/ePrivacy 合规，支持 APK 直接下载。",
   "dir": "ltr",
   "display": "standalone",
   "name": "轻舟浏览器 · 官网",
   "orientation": "any",
   "scope": "/",
   "short_name": "轻舟浏览器",
-  "start_url": "/",
-  "theme_color": "#f5f5f7",
+  "start_url": "/index.html",
+  "theme_color": "#f2f2f7",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "shortcuts": [
+    { "name": "直接下载", "short_name": "下载", "url": "/download.html" },
+    { "name": "隐私与合规", "short_name": "隐私", "url": "/privacy.html" },
+    { "name": "功能全景", "short_name": "功能", "url": "/features.html" }
   ]
 }

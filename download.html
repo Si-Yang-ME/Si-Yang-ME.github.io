@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- SPDX-License-Identifier: GPL-3.0-only -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f2f7">
+  <meta name="description" content="轻舟浏览器 Qingzhou Browser — 原生 Android 液态玻璃浏览器，GPL-3.0 开源，欧盟 GDPR/ePrivacy 合规，同签名自动更新，支持 APK 直接下载。">
+  <meta property="og:title" content="直接下载 — 轻舟浏览器">
+  <meta property="og:description" content="原生 Android 液态玻璃浏览器。隐私优先，全设备自适应，GPL-3.0 开源。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/icon-512.png">
+  <title>直接下载 — 轻舟浏览器</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="download">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="tabbar-scroll" id="scrollProgress" aria-hidden="true"></div>
+
+  <nav class="ios-nav" aria-label="主导航">
+    <div class="nav-bar">
+      <a class="nav-brand" href="/index.html" aria-label="轻舟浏览器首页"><svg viewBox="0 0 24 24" fill="none"><path d="M5 15.5h14l-2.1 3.2H7.1L5 15.5Z" fill="currentColor"/><path d="M11.4 3.5 17 15.5h-5.6V3.5Z" fill="currentColor"/><path d="M9.8 6.6 5.7 15.5h4.1V6.6Z" fill="currentColor" opacity=".62"/></svg><span>轻舟</span></a>
+      <span class="nav-title">直接下载</span>
+      <div class="nav-spacer"></div>
+      <div class="nav-links"><a href="index.html" class="">首页</a><a href="features.html" class="">功能</a><a href="privacy.html" class="">隐私</a><a href="devices.html" class="">设备</a><a href="download.html" class="active">下载</a><a href="security.html" class="">安全</a></div>
+      <button class="nav-icon-btn" type="button" data-open-cmd aria-label="快速跳转 (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="m15.2 15.2 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="nav-icon-btn" type="button" id="themeToggle" aria-label="切换外观"></button>
+      <button class="nav-icon-btn nav-more-btn" type="button" id="navMoreBtn" aria-label="全部页面" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <a class="nav-cta" href="/download.html">获取应用</a>
+    </div>
+    <div class="nav-menu" id="navMenu"><div class="nav-menu-grid"><a href="index.html" class=""><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 20.5v-6h5v6" stroke="currentColor" stroke-width="1.8"/></svg><span>首页</span></a><a href="features.html" class=""><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/></svg><span>功能全景</span></a><a href="privacy.html" class=""><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6.5v5.2c0 5.1-3.3 8.4-8 9.8-4.7-1.4-8-4.7-8-9.8V6.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>隐私与合规</span></a><a href="devices.html" class=""><svg viewBox="0 0 24 24" fill="none"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>设备适配</span></a><a href="download.html" class="active"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0-4.2-4.2M12 15l4.2-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>直接下载</span></a><a href="opensource.html" class=""><svg viewBox="0 0 24 24" fill="none"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5l-3 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>开源与许可</span></a><a href="releases.html" class=""><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>版本历史</span></a><a href="guide.html" class=""><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z" stroke="currentColor" stroke-width="1.8"/></svg><span>使用指南</span></a><a href="security.html" class=""><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10V7.5a3.8 3.8 0 0 1 7.6 0V10" stroke="currentColor" stroke-width="1.8"/></svg><span>安全架构</span></a><a href="about.html" class=""><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>关于轻舟</span></a></div></div>
+  </nav>
+
+  <main id="main">
+    <header class="page-intro reveal">
+      <p class="kicker">DOWNLOAD</p>
+      <h1>现在，装上轻舟。</h1>
+      <p class="lead">正式签名 APK，直贴即下。SHA-256、签名指纹与安装步骤一应俱全。</p>
+    </header>
+
+    <section class="section container">
+      <div class="download-hero reveal">
+        <div class="badge-row"><span class="badge badge-blue" id="dlVersion">v1.3.8</span><span class="badge" id="dlSizeSecondary">5.2 MB</span><span class="badge">Android 8.0+</span><span class="badge badge-green">CN=si-yang-me 正式签名</span></div>
+        <h2 style="margin-top:20px">现在，装上轻舟。</h2>
+        <p class="lead">一个链接，直接下载正式签名 APK。无需商店，无需跳转中间页。</p>
+        <div class="btn-row"><a class="btn btn-primary btn-lg" id="downloadButton" href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk" download>直接下载 APK</a><a class="btn btn-secondary btn-lg" href="/guide.html">安装指南</a></div>
+      </div>
+
+      <div class="download-panel reveal">
+        <h3>直贴下载链接</h3>
+        <div class="link-box"><code id="apkUrl">https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk</code><button class="copy-btn" type="button" data-copy="apkUrl">复制链接</button></div>
+        <div class="sha-row"><span class="sha-label">SHA-256</span><code id="apkSha" style="flex:1 1 260px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--ink-3);overflow-wrap:anywhere">fdfef9e429643b1e1f6c2951b507d35381f178148ce02c83a1de35d464ba75ea</code><button class="copy-btn" type="button" data-copy="apkSha">复制</button></div>
+        <div class="link-extras"><a id="shaLink" href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk.sha256" target="_blank" rel="noopener">校验文件直链 ↗</a><a id="licenseLink" href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/LICENSE-GPL-3.0.txt" target="_blank" rel="noopener">GPL-3.0 许可 ↗</a><a href="https://github.com/Si-Yang-ME/qingzhou-browser/releases" target="_blank" rel="noopener">全部版本 ↗</a></div>
+        <p class="download-note" id="downloadStatus">安装后可在「检查更新」中获取后续正式签名版本。</p>
+      </div>
+
+      <div class="section" id="verify">
+        <h2 class="section-title">校验安装包</h2>
+        <p class="section-caption">在终端执行以下命令，对照上方 SHA-256 与签名证书指纹。</p>
+        <div class="ios-group">
+          <div class="code-line" style="margin:14px"><code id="shaCommand">sha256sum qingzhou-browser-v1.3.8.apk</code><button class="copy-btn" type="button" data-copy-text="sha256sum qingzhou-browser-v1.3.8.apk">复制</button></div>
+          <div class="code-line" style="margin:0 14px 14px"><code id="sigCommand">apksigner verify --print-certs qingzhou-browser-v1.3.8.apk</code><button class="copy-btn" type="button" data-copy-text="apksigner verify --print-certs qingzhou-browser-v1.3.8.apk">复制</button></div>
+        </div>
+        <div class="ios-group">
+          <div class="ios-cell"><span class="cell-icon c-green"><svg viewBox="0 0 24 24" fill="none"><circle cx="8" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 12h9m-3 0v3m-2.5-3v2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="cell-body"><div class="cell-title">签名证书指纹 SHA-256</div><div class="cell-sub">d428c900bed1b7be825850678b2a3943ab9378eb7bca91b77df6994c698bae44</div></div><span class="cell-value">CN=si-yang-me</span></div>
+          <div class="ios-cell"><span class="cell-icon c-blue"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 12.3 2.6 2.6 5-5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="cell-body"><div class="cell-title">Signature Scheme</div><div class="cell-sub">APK Signature Scheme v2 / v3 均已启用并校验通过</div></div><span class="cell-value">v2 + v3</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">安装步骤</h2>
+        <div class="ios-group" data-exclusive="true">
+          <div class="accordion-item open"><button class="accordion-trigger" type="button">1 · 打开直贴链接<span class="acc-chevron"><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="accordion-body"><div><p>点击「直接下载 APK」，或复制直贴链接发送到手机后在浏览器打开。文件来自 GitHub Releases 官方资产。</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger" type="button">2 · 允许安装未知来源应用<span class="acc-chevron"><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="accordion-body"><div><p>Android 8.0 及以上系统会提示为当前浏览器开启「安装未知应用」权限，仅授予你正在使用的浏览器即可。</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger" type="button">3 · 完成明示同意<span class="acc-chevron"><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="accordion-body"><div><p>首次启动显示隐私偏好闸门，四项可选处理默认全关。作出选择后才创建 WebView、写入站点存储或发起更新检查。</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger" type="button">4 · 后续同签名自动更新<span class="acc-chevron"><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="accordion-body"><div><p>在你同意自动检查更新后，启动时从 GitHub Releases 获取新版本，应用内下载并校验 SHA-256、ZIP CRC 与签名指纹后安装。</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-cols">
+        <div><h4>产品</h4><a href="/features.html">功能全景</a><a href="/privacy.html">隐私与合规</a><a href="/devices.html">设备适配</a><a href="/security.html">安全架构</a></div>
+        <div><h4>资源</h4><a href="/download.html">直接下载</a><a href="/releases.html">版本历史</a><a href="/guide.html">使用指南</a><a href="/about.html">关于轻舟</a></div>
+        <div><h4>开源</h4><a href="/opensource.html">GPL-3.0 与源码</a><a href="https://github.com/Si-Yang-ME/qingzhou-browser" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk.sha256" target="_blank" rel="noopener">SHA-256 校验 ↗</a></div>
+      </div>
+      <div class="footer-bottom"><span>Copyright © 2026 Si-Yang-ME. 以 GPL-3.0-only 授权发布。</span><span>本程序按「原样」提供，不提供任何明示或默示担保。</span></div>
+    </div>
+  </footer>
+
+  <nav class="ios-tabbar" aria-label="快捷标签栏">
+    <div class="tabbar-inner">
+      <a href="index.html" class=""><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 20.5v-6h5v6" stroke="currentColor" stroke-width="1.8"/></svg><span>首页</span></a><a href="features.html" class=""><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/></svg><span>功能</span></a><a href="privacy.html" class=""><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6.5v5.2c0 5.1-3.3 8.4-8 9.8-4.7-1.4-8-4.7-8-9.8V6.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>隐私</span></a><a href="download.html" class="active"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0-4.2-4.2M12 15l4.2-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>下载</span></a>
+      <button type="button" id="moreTab"><svg viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg><span>更多</span></button>
+    </div>
+  </nav>
+
+  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
+    <div class="cmd-panel" role="dialog" aria-label="快速跳转">
+      <div class="cmd-input-row"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="m15.2 15.2 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="cmdInput" type="search" placeholder="搜索页面或操作…" autocomplete="off"><button class="cmd-esc" id="cmdEsc" type="button">ESC</button></div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true">
+    <div class="ios-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-grabber"></div>
+      <h2 class="sheet-title" id="sheetTitle"></h2>
+      <p class="sheet-desc" id="sheetDesc"></p>
+      <div id="sheetBody"></div>
+      <button class="btn btn-secondary btn-block sheet-close" type="button" id="sheetClose">完成</button>
+    </div>
+  </div>
+
+  <div class="island-toast" id="islandToast" role="status"><span class="toast-dot"></span><span></span></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

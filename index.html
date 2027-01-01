@@ -4,310 +4,167 @@
   <!-- SPDX-License-Identifier: GPL-3.0-only -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f5f7">
+  <meta name="theme-color" content="#f2f2f7">
   <meta name="description" content="轻舟浏览器 Qingzhou Browser — 原生 Android 液态玻璃浏览器，GPL-3.0 开源，欧盟 GDPR/ePrivacy 合规，同签名自动更新，支持 APK 直接下载。">
-  <meta property="og:title" content="轻舟浏览器 — 快，且自在。">
+  <meta property="og:title" content="快，且自在。 — 轻舟浏览器">
   <meta property="og:description" content="原生 Android 液态玻璃浏览器。隐私优先，全设备自适应，GPL-3.0 开源。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="icon-512.png">
-  <title>轻舟浏览器 — 快，且自在。</title>
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta property="og:image" content="/icon-512.png">
+  <title>快，且自在。 — 轻舟浏览器</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="manifest" href="/manifest.json">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-  <a class="skip-link" href="#download">直接下载</a>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="tabbar-scroll" id="scrollProgress" aria-hidden="true"></div>
 
-  <nav class="global-nav" aria-label="主导航">
-    <div class="nav-inner">
-      <a class="brand" href="#top" aria-label="轻舟浏览器首页">
-        <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 15.5h14l-2.1 3.2H7.1L5 15.5Z" fill="currentColor"/><path d="M11.4 3.5 17 15.5h-5.6V3.5Z" fill="currentColor"/><path d="M9.8 6.6 5.7 15.5h4.1V6.6Z" fill="currentColor" opacity=".62"/></svg>
-        </span>
-        <span class="brand-name">轻舟</span>
-      </a>
-      <div class="nav-links">
-        <a href="#features">概览</a>
-        <a href="#privacy">隐私</a>
-        <a href="#devices">设备</a>
-        <a href="#download">下载</a>
-        <a href="#opensource">开源</a>
-      </div>
-      <a class="nav-cta" href="#download">获取应用</a>
-      <button class="nav-toggle" type="button" aria-label="展开菜单" aria-expanded="false" id="navToggle">
-        <span></span><span></span>
-      </button>
+  <nav class="ios-nav" aria-label="主导航">
+    <div class="nav-bar">
+      <a class="nav-brand" href="/index.html" aria-label="轻舟浏览器首页"><svg viewBox="0 0 24 24" fill="none"><path d="M5 15.5h14l-2.1 3.2H7.1L5 15.5Z" fill="currentColor"/><path d="M11.4 3.5 17 15.5h-5.6V3.5Z" fill="currentColor"/><path d="M9.8 6.6 5.7 15.5h4.1V6.6Z" fill="currentColor" opacity=".62"/></svg><span>轻舟</span></a>
+      <span class="nav-title">快，且自在。</span>
+      <div class="nav-spacer"></div>
+      <div class="nav-links"><a href="index.html" class="active">首页</a><a href="features.html" class="">功能</a><a href="privacy.html" class="">隐私</a><a href="devices.html" class="">设备</a><a href="download.html" class="">下载</a><a href="security.html" class="">安全</a></div>
+      <button class="nav-icon-btn" type="button" data-open-cmd aria-label="快速跳转 (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="m15.2 15.2 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button class="nav-icon-btn" type="button" id="themeToggle" aria-label="切换外观"></button>
+      <button class="nav-icon-btn nav-more-btn" type="button" id="navMoreBtn" aria-label="全部页面" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <a class="nav-cta" href="/download.html">获取应用</a>
     </div>
-    <div class="mobile-menu" id="mobileMenu" hidden>
-      <a href="#features">概览</a>
-      <a href="#privacy">隐私</a>
-      <a href="#devices">设备</a>
-      <a href="#download">下载</a>
-      <a href="#opensource">开源</a>
-    </div>
+    <div class="nav-menu" id="navMenu"><div class="nav-menu-grid"><a href="index.html" class="active"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 20.5v-6h5v6" stroke="currentColor" stroke-width="1.8"/></svg><span>首页</span></a><a href="features.html" class=""><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/></svg><span>功能全景</span></a><a href="privacy.html" class=""><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6.5v5.2c0 5.1-3.3 8.4-8 9.8-4.7-1.4-8-4.7-8-9.8V6.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>隐私与合规</span></a><a href="devices.html" class=""><svg viewBox="0 0 24 24" fill="none"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>设备适配</span></a><a href="download.html" class=""><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0-4.2-4.2M12 15l4.2-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>直接下载</span></a><a href="opensource.html" class=""><svg viewBox="0 0 24 24" fill="none"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5l-3 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>开源与许可</span></a><a href="releases.html" class=""><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>版本历史</span></a><a href="guide.html" class=""><svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z" stroke="currentColor" stroke-width="1.8"/></svg><span>使用指南</span></a><a href="security.html" class=""><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10V7.5a3.8 3.8 0 0 1 7.6 0V10" stroke="currentColor" stroke-width="1.8"/></svg><span>安全架构</span></a><a href="about.html" class=""><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>关于轻舟</span></a></div></div>
   </nav>
 
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-copy reveal">
-        <p class="eyebrow">QINGZHOU BROWSER · <span id="heroVersion">1.3.8</span></p>
-        <h1 id="hero-title">轻舟浏览器<span class="hero-dot">.</span></h1>
-        <p class="hero-sub">快，且自在。</p>
-        <p class="hero-desc">原生 Android 打造。液态玻璃界面，从第一款手机到手表，处处合手。<br>不收集、不追踪，把决定权交还给你。</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" id="heroDownload" href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk" download>直接下载 APK</a>
-          <a class="btn btn-ghost" href="#features">进一步了解 <span aria-hidden="true">›</span></a>
-        </div>
-        <p class="hero-meta">Android 8.0+ · <span id="heroSize">5.2 MB</span> · GPL-3.0 开源 · 同签名验证</p>
+  <main id="main">
+    <section class="hero">
+      <p class="eyebrow">QINGZHOU BROWSER · <span id="heroVersion">1.3.8</span></p>
+      <h1>轻舟浏览器<span class="hero-dot">.</span></h1>
+      <p class="hero-sub">快，且自在。</p>
+      <p class="hero-desc">原生 Android 打造。液态玻璃界面，从第一款手机到手表，处处合手。<br>不收集、不追踪，把决定权交还给你。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" id="heroDownload" href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk" download>直接下载 APK</a>
+        <a class="btn btn-secondary btn-lg" href="/features.html">探索全部功能</a>
       </div>
+      <p class="hero-meta">Android 8.0+ · <span id="heroSize">5.2 MB</span> · GPL-3.0 开源 · 同签名验证 · 按 ⌘K 快速跳转</p>
 
-      <div class="hero-stage reveal" aria-label="轻舟浏览器界面预览">
-        <div class="stage-halo" aria-hidden="true"></div>
-        <div class="iphone" role="img" aria-label="轻舟浏览器在手机上的液态玻璃界面">
-          <div class="iphone-frame">
-            <div class="iphone-screen">
-              <div class="status-bar">
-                <span>9:41</span>
-                <span class="dynamic-island" aria-hidden="true"></span>
-                <span class="status-icons" aria-hidden="true">
-                  <svg viewBox="0 0 18 12" width="17" height="11"><path d="M1 9h2v2H1zm4-2h2v4H5zm4-3h2v7H9zm4-3h2v10h-2z" fill="currentColor"/></svg>
-                  <svg viewBox="0 0 24 12" width="22" height="11"><rect x="1" y="1" width="19" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="3" y="3" width="13" height="6" rx="1" fill="currentColor"/><path d="M21.5 4.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                </span>
-              </div>
-              <div class="mock-browser">
-                <div class="mock-toolbar">
-                  <div class="mock-nav" aria-hidden="true">
-                    <svg viewBox="0 0 20 20" width="16" height="16"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                    <svg viewBox="0 0 20 20" width="16" height="16" opacity=".32"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                  </div>
-                  <div class="mock-address">
-                    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-                    <span>qingzhou · 起始页</span>
-                  </div>
-                  <div class="mock-more" aria-hidden="true">···</div>
-                </div>
-                <div class="mock-content">
-                  <div class="mock-greeting">上午好</div>
-                  <div class="mock-clock">09:41</div>
-                  <div class="mock-search">
-                    <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="m13.2 13.2 3.3 3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                    <span>搜索或输入网址</span>
-                  </div>
-                  <div class="mock-section-label">常访站点</div>
-                  <div class="mock-grid">
-                    <div class="mock-tile"><span class="tile-mark t-blue">A</span><span>Apple</span></div>
-                    <div class="mock-tile"><span class="tile-mark t-ink">G</span><span>GitHub</span></div>
-                    <div class="mock-tile"><span class="tile-mark t-teal">W</span><span>Wikipedia</span></div>
-                    <div class="mock-tile"><span class="tile-mark t-amber">R</span><span>阅读器</span></div>
-                  </div>
-                  <div class="mock-card">
-                    <div class="mock-card-kicker">今日一览</div>
-                    <div class="mock-card-line strong">隐私优先，每次连接都由你决定</div>
-                    <div class="mock-card-line">已拦截 12 个追踪请求 · 无痕模式可用</div>
-                  </div>
-                </div>
-                <div class="mock-tabbar" aria-hidden="true">
-                  <span class="tab active">◷</span><span>☆</span><span>▤</span><span>≡</span>
-                </div>
-              </div>
-              <div class="home-indicator" aria-hidden="true"></div>
+      <div class="phone-stage reveal">
+        <div class="iphone">
+          <div class="iphone-frame"><div class="iphone-screen">
+            <div class="iphone-status"><span>9:41</span><span class="dynamic-island"></span><span class="iphone-status-icons"><svg viewBox="0 0 18 12" width="17" height="11"><path d="M1 9h2v2H1zm4-2h2v4H5zm4-3h2v7H9zm4-3h2v10h-2z" fill="currentColor"/></svg><svg viewBox="0 0 24 12" width="22" height="11"><rect x="1" y="1" width="19" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2" fill="none"/><rect x="3" y="3" width="13" height="6" rx="1" fill="currentColor"/><path d="M21.5 4.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></div>
+            <div class="phone-toolbar">
+              <button type="button" data-view="home" data-addr="qingzhou · 起始页" aria-label="返回"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 20.5v-6h5v6" stroke="currentColor" stroke-width="1.8"/></svg></button>
+              <div class="phone-address"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10V7.5a3.8 3.8 0 0 1 7.6 0V10" stroke="currentColor" stroke-width="1.8"/></svg><span id="phoneAddressText">qingzhou · 起始页</span></div>
+              <button type="button" id="phoneThemeBtn" aria-label="切换手机预览外观"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
             </div>
-          </div>
+            <div class="phone-content">
+              <div class="phone-view active" id="pv-home">
+                <div class="phone-greeting">上午好</div><div class="phone-clock">09:41</div>
+                <label class="phone-search"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="m15.2 15.2 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="phoneSearchInput" type="search" placeholder="搜索或输入网址" aria-label="模拟搜索"></label>
+                <div class="phone-label">常访站点</div>
+                <div class="phone-grid">
+                  <button class="phone-tile" type="button"><span class="tile-mark t-blue">A</span>Apple</button>
+                  <button class="phone-tile" type="button"><span class="tile-mark t-ink">G</span>GitHub</button>
+                  <button class="phone-tile" type="button"><span class="tile-mark t-teal">W</span>Wikipedia</button>
+                  <button class="phone-tile" type="button"><span class="tile-mark t-amber">阅</span>阅读器</button>
+                </div>
+                <div class="phone-card"><strong>今日一览</strong>隐私优先，每次连接都由你决定。已拦截 12 个追踪请求 · 无痕模式可用</div>
+              </div>
+              <div class="phone-view" id="pv-privacy">
+                <div class="phone-label" style="margin-top:0">隐私概览</div>
+                <div class="phone-card" style="margin-top:0"><strong>默认全部关闭</strong>完成明示选择前，不创建 WebView、不写 Cookie、不发起自动更新请求。</div>
+                <div class="phone-mini-group" style="margin-top:14px">
+                  <div class="phone-mini-row"><span>网站存储</span><span class="mini-switch phone-pointer"></span></div>
+                  <div class="phone-mini-row"><span>浏览历史</span><span class="mini-switch phone-pointer"></span></div>
+                  <div class="phone-mini-row"><span>自动检查更新</span><span class="mini-switch phone-pointer"></span></div>
+                  <div class="phone-mini-row"><span>通知权限</span><span class="mini-switch phone-pointer"></span></div>
+                </div>
+              </div>
+              <div class="phone-view" id="pv-tabs">
+                <div class="phone-label" style="margin-top:0">标签页 · 3</div>
+                <div class="phone-mini-group"><div class="phone-mini-row"><span>轻舟 · 起始页</span><span class="badge badge-blue">当前</span></div><div class="phone-mini-row"><span>GitHub · Releases</span><span>·</span></div><div class="phone-mini-row"><span>无痕标签</span><span class="badge">无痕</span></div></div>
+                <div class="phone-card"><strong>标签搜索与手势</strong>在标签面板中搜索标题或网址，支持滑动关闭与一键新建。</div>
+              </div>
+              <div class="phone-view" id="pv-settings">
+                <div class="phone-label" style="margin-top:0">设置</div>
+                <div class="phone-mini-group">
+                  <div class="phone-mini-row"><span>液态玻璃外观</span><span class="badge badge-green">跟随系统</span></div>
+                  <div class="phone-mini-row"><span>同签名自动更新</span><span class="badge">v1.3.8</span></div>
+                  <div class="phone-mini-row"><span>内置断点续传</span><span class="badge badge-blue">已启用</span></div>
+                  <div class="phone-mini-row"><span>GPL-3.0 许可</span><span>›</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="phone-tabbar">
+              <button class="active" type="button" data-view="pv-home" data-addr="qingzhou · 起始页"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 20.5v-6h5v6" stroke="currentColor" stroke-width="1.8"/></svg><span>起始页</span></button>
+              <button type="button" data-view="pv-privacy" data-addr="qingzhou · 隐私"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6.5v5.2c0 5.1-3.3 8.4-8 9.8-4.7-1.4-8-4.7-8-9.8V6.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>隐私</span></button>
+              <button type="button" data-view="pv-tabs" data-addr="qingzhou · 标签"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8.5 4.5L12 12 3.5 7.5 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>标签</span></button>
+              <button type="button" data-view="pv-settings" data-addr="qingzhou · 设置"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/></svg><span>设置</span></button>
+            </div>
+            <div class="phone-home-indicator"></div>
+          </div></div>
         </div>
+      </div>
+      <p class="phone-caption">↑ 可点击样机底部标签、切换外观，或在搜索框输入关键词</p>
+    </section>
+
+    <section class="section container">
+      <h2 class="section-title">从首页出发</h2>
+      <p class="section-caption">像 iOS 设置一样分组清晰。点开任一分组，探索对应的交互演示与完整说明。</p>
+      <div class="ios-grid reveal">
+        <article class="ios-card"><div class="card-icon c-blue"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 8.5 4.5L12 12 3.5 7.5 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3.5 12 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>自己画出来的玻璃</h3><p>全部控件由 Canvas 自绘，不依赖系统标准控件，深浅色自适应。去实验室亲手调节模糊与透明度。</p><a class="card-link" href="/features.html">功能全景 ›</a></article>
+        <article class="ios-card"><div class="card-icon c-green"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6.5v5.2c0 5.1-3.3 8.4-8 9.8-4.7-1.4-8-4.7-8-9.8V6.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>同意之前，什么也不做</h3><p>四项可选处理默认全关，逐项明示同意、随时撤回，支持 JSON 导出与一键删除。</p><a class="card-link" href="/privacy.html">隐私模拟器 ›</a></article>
+        <article class="ios-card"><div class="card-icon c-indigo"><svg viewBox="0 0 24 24" fill="none"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>一块屏到另一块屏</h3><p>手机、折叠屏、平板、手表与圆屏安全区实时切换预览，处处合手。</p><a class="card-link" href="/devices.html">设备适配 ›</a></article>
       </div>
     </section>
 
-    <section class="statement reveal" aria-label="产品主张">
-      <p>不是把浏览器塞进手机。<br><span>而是让网页，顺着你的手指自然流动。</span></p>
-    </section>
-
-    <section class="section features" id="features" aria-labelledby="features-title">
-      <div class="section-head reveal">
-        <p class="kicker">概览</p>
-        <h2 id="features-title">每一处，都恰到好处。</h2>
-        <p class="lead">从自绘的液态玻璃，到同签名的自动更新。没有多余的按钮，也没有看不见的妥协。</p>
-      </div>
-
-      <div class="bento">
-        <article class="tile tile-glass reveal" style="--d:0ms">
-          <div class="tile-visual glass-visual" aria-hidden="true">
-            <div class="glass-layer one"></div>
-            <div class="glass-layer two"></div>
-            <div class="glass-layer three"></div>
-          </div>
-          <p class="tile-kicker">LIQUID GLASS</p>
-          <h3>自己画出来的玻璃。</h3>
-          <p>不依赖系统标准控件。全部按钮、开关、标签栏由 Canvas 自绘，深浅色自适应，手机、平板、折叠屏与手表上都没有错位和空白。</p>
-        </article>
-
-        <article class="tile tile-update reveal" style="--d:80ms">
-          <div class="tile-visual update-visual" aria-hidden="true">
-            <div class="update-ring"><span>v1.3.8</span></div>
-          </div>
-          <p class="tile-kicker">SIGNED UPDATES</p>
-          <h3>更新，只认同一把钥匙。</h3>
-          <p>启动时自动检查 GitHub Releases，应用内下载并校验 SHA-256、ZIP CRC 与签名证书指纹。缓存复用，同包不再重复下载，再点一次直接安装。</p>
-        </article>
-
-        <article class="tile reveal" style="--d:0ms">
-          <div class="tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M24 8v20m0 0-7-7m7 7 7-7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 30v6a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4v-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-          </div>
-          <h3>下载，不假手他人。</h3>
-          <p>内置下载引擎支持断点续传、暂停继续、失败重试与打开分享；不依赖系统下载服务，文件名与磁盘路径始终一致。</p>
-        </article>
-
-        <article class="tile reveal" style="--d:80ms">
-          <div class="tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none"><rect x="7" y="10" width="34" height="24" rx="4" stroke="currentColor" stroke-width="2.5"/><path d="M16 40h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M18 22h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>一块屏，到另一块屏。</h3>
-          <p>多标签、书签、历史、稍后阅读、页面查找、阅读模式、无痕浏览与键盘快捷键，按屏幕尺寸与圆屏安全区重新排布。</p>
-        </article>
-
-        <article class="tile reveal" style="--d:160ms">
-          <div class="tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none"><path d="M24 7 38 13v10c0 9-5.6 15-14 18-8.4-3-14-9-14-18V13L24 7Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m18 24 4.2 4.2L31 19.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>安全，是默认设置。</h3>
-          <p>禁用 file: 与 content:、不绕过 SSL 错误、拦截追踪域名与危险外链，起始页与阅读器关闭脚本并执行严格 CSP。</p>
-        </article>
+    <section class="section container">
+      <h2 class="section-title">直接获取</h2>
+      <p class="section-caption">一个链接，直接下载正式签名 APK。无需商店，无需跳转中间页。</p>
+      <div class="ios-group reveal">
+        <a class="ios-cell" href="/download.html"><span class="cell-icon c-blue"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0-4.2-4.2M12 15l4.2-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="cell-body"><div class="cell-title">正式签名 APK</div><div class="cell-sub">v1.3.8 · <span id="heroSizeCard">5.2 MB</span> · CN=si-yang-me 签名</div></div><span class="cell-value">直接下载 ›</span><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="ios-cell" href="/security.html"><span class="cell-icon c-green"><svg viewBox="0 0 24 24" fill="none"><circle cx="8" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 12h9m-3 0v3m-2.5-3v2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div class="cell-body"><div class="cell-title">同签名更新与校验</div><div class="cell-sub">SHA-256 / ZIP CRC / 证书指纹三重验证</div></div><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="ios-cell" href="/opensource.html"><span class="cell-icon c-indigo"><svg viewBox="0 0 24 24" fill="none"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5l-3 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="cell-body"><div class="cell-title">GPL-3.0 开源</div><div class="cell-sub">12 个 Gradle 模块，完整源码公开可查</div></div><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </section>
 
-    <section class="section privacy" id="privacy" aria-labelledby="privacy-title">
-      <div class="privacy-inner">
-        <div class="privacy-copy reveal">
-          <p class="kicker kicker-light">PRIVACY BY DESIGN</p>
-          <h2 id="privacy-title">隐私，从你点下同意之前开始。</h2>
-          <p class="lead lead-light">没有统计 SDK，没有隐藏上报。首次打开的每一道开关都默认关闭；拒绝与同意，同样容易。</p>
-          <div class="privacy-list">
-            <div><span class="check" aria-hidden="true">✓</span><span><strong>明示同意</strong> — 网站存储、浏览历史、自动检查、通知权限逐项选择，可随时撤回</span></div>
-            <div><span class="check" aria-hidden="true">✓</span><span><strong>合规披露</strong> — 内置 GDPR Art. 13 与 ePrivacy 法律依据说明</span></div>
-            <div><span class="check" aria-hidden="true">✓</span><span><strong>数据权利</strong> — 一键导出结构化 JSON，一键删除全部个人数据</span></div>
-          </div>
-          <a class="btn btn-light" href="https://github.com/Si-Yang-ME/qingzhou-browser#%E6%9E%A0%E5%A8%81%E5%90%88%E8%A7%84" target="_blank" rel="noopener">查看合规说明 <span aria-hidden="true">›</span></a>
-        </div>
-        <div class="consent-mock reveal" aria-label="同意界面示意">
-          <div class="consent-card glass-panel">
-            <div class="consent-heading">选择你的隐私偏好</div>
-            <p class="consent-sub">以下选项默认关闭。你可以随时在设置中更改。</p>
-            <div class="consent-row"><span>网站存储</span><span class="switch" aria-hidden="true"></span></div>
-            <div class="consent-row"><span>浏览历史</span><span class="switch" aria-hidden="true"></span></div>
-            <div class="consent-row"><span>自动检查更新</span><span class="switch" aria-hidden="true"></span></div>
-            <div class="consent-row"><span>通知权限</span><span class="switch" aria-hidden="true"></span></div>
-            <div class="consent-actions"><span>仅允许必要</span><span class="consent-allow">允许所选</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section devices" id="devices" aria-labelledby="devices-title">
-      <div class="section-head reveal">
-        <p class="kicker">自适应</p>
-        <h2 id="devices-title">从手表到平板，都一样从容。</h2>
-        <p class="lead">多维度屏幕限定符、圆屏安全区、字体缩放钳制与超宽内容居中，适配各种不规则的显示形态。</p>
-      </div>
-      <div class="device-row reveal">
-        <div class="device-item">
-          <div class="device-shape phone-shape" aria-hidden="true"><span></span></div>
-          <h3>手机</h3>
-          <p>单手可达的工具栏与标签栏</p>
-        </div>
-        <div class="device-item">
-          <div class="device-shape fold-shape" aria-hidden="true"><span></span></div>
-          <h3>折叠屏 / 超宽屏</h3>
-          <p>内容自动居中，左右侧栏按需展开</p>
-        </div>
-        <div class="device-item">
-          <div class="device-shape tablet-shape" aria-hidden="true"><span></span></div>
-          <h3>平板</h3>
-          <p>双栏布局，更多内容一屏呈现</p>
-        </div>
-        <div class="device-item">
-          <div class="device-shape watch-shape" aria-hidden="true"><span></span></div>
-          <h3>手表</h3>
-          <p>专用紧凑布局与圆屏安全边距</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section download-section" id="download" aria-labelledby="download-title">
-      <div class="download-panel reveal">
-        <p class="kicker">直接下载</p>
-        <h2 id="download-title">现在，装上轻舟。</h2>
-        <p class="lead">一个链接，直接下载正式签名 APK。无需商店，无需跳转中间页。</p>
-        <div class="download-badges">
-          <span class="badge" id="dlVersion">v1.3.8</span>
-          <span class="badge" id="dlSize">5.2 MB</span>
-          <span class="badge">Android 8.0+</span>
-          <span class="badge">CN=si-yang-me 签名</span>
-        </div>
-        <a class="btn btn-primary btn-xl" id="downloadButton" href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk" download>直接下载 APK</a>
-
-        <div class="direct-link" aria-label="APK 直贴下载链接">
-          <div class="direct-label">直贴下载链接 <span>复制到任意聊天或地址栏即可下载</span></div>
-          <div class="link-box">
-            <code id="apkUrl">https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk</code>
-            <button class="copy-btn" type="button" data-copy="apkUrl">复制链接</button>
-          </div>
-          <div class="sha-row">
-            <span class="sha-label">SHA-256</span>
-            <code id="apkSha">fdfef9e429643b1e1f6c2951b507d35381f178148ce02c83a1de35d464ba75ea</code>
-            <button class="copy-btn copy-mini" type="button" data-copy="apkSha">复制</button>
-          </div>
-          <div class="link-extras">
-            <a id="shaLink" href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk.sha256" target="_blank" rel="noopener">校验文件直链 ↗</a>
-            <a id="licenseLink" href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/LICENSE-GPL-3.0.txt" target="_blank" rel="noopener">GPL-3.0 许可 ↗</a>
-            <a href="https://github.com/Si-Yang-ME/qingzhou-browser/releases" target="_blank" rel="noopener">全部版本 ↗</a>
-          </div>
-          <p class="download-note" id="downloadStatus" role="status">安装后可在「检查更新」中获取后续正式签名版本。</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section opensource" id="opensource" aria-labelledby="opensource-title">
-      <div class="opensource-inner reveal">
-        <div>
-          <p class="kicker">OPEN SOURCE</p>
-          <h2 id="opensource-title">自由，写在许可证里。</h2>
-          <p class="lead">以 GPL-3.0-only 开源。全部源码、完整许可证文本与构建方式公开可查，你可以自由运行、研究、修改与再分发。</p>
-        </div>
-        <div class="repo-card glass-panel">
-          <div class="repo-head">
-            <span class="repo-dot" aria-hidden="true"></span>
-            <div><strong>Si-Yang-ME / qingzhou-browser</strong><span>Kotlin · 12 个 Gradle 模块 · GPL-3.0-only</span></div>
-          </div>
-          <div class="repo-links">
-            <a href="https://github.com/Si-Yang-ME/qingzhou-browser" target="_blank" rel="noopener">浏览源代码 ↗</a>
-            <a href="https://github.com/Si-Yang-ME/qingzhou-browser/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE ↗</a>
-            <a href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/tag/v1.3.8" target="_blank" rel="noopener">v1.3.8 发行说明 ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-top">
-        <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 15.5h14l-2.1 3.2H7.1L5 15.5Z" fill="currentColor"/><path d="M11.4 3.5 17 15.5h-5.6V3.5Z" fill="currentColor"/><path d="M9.8 6.6 5.7 15.5h4.1V6.6Z" fill="currentColor" opacity=".62"/></svg></span><span class="brand-name">轻舟</span></a>
-        <div class="footer-cols">
-          <div><h4>产品</h4><a href="#features">概览</a><a href="#privacy">隐私</a><a href="#devices">设备适配</a></div>
-          <div><h4>下载</h4><a href="#download">直接下载</a><a href="https://github.com/Si-Yang-ME/qingzhou-browser/releases" target="_blank" rel="noopener">历史版本</a><a id="footerSha" href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk.sha256" target="_blank" rel="noopener">SHA-256 校验</a></div>
-          <div><h4>开源</h4><a href="https://github.com/Si-Yang-ME/qingzhou-browser" target="_blank" rel="noopener">源代码</a><a href="https://github.com/Si-Yang-ME/qingzhou-browser/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 许可</a><a href="https://github.com/Si-Yang-ME/qingzhou-browser#%E6%9E%A0%E5%A8%81%E5%90%88%E8%A7%84" target="_blank" rel="noopener">隐私声明</a></div>
-        </div>
+      <div class="footer-cols">
+        <div><h4>产品</h4><a href="/features.html">功能全景</a><a href="/privacy.html">隐私与合规</a><a href="/devices.html">设备适配</a><a href="/security.html">安全架构</a></div>
+        <div><h4>资源</h4><a href="/download.html">直接下载</a><a href="/releases.html">版本历史</a><a href="/guide.html">使用指南</a><a href="/about.html">关于轻舟</a></div>
+        <div><h4>开源</h4><a href="/opensource.html">GPL-3.0 与源码</a><a href="https://github.com/Si-Yang-ME/qingzhou-browser" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk.sha256" target="_blank" rel="noopener">SHA-256 校验 ↗</a></div>
       </div>
-      <div class="footer-bottom">
-        <span>Copyright © 2026 Si-Yang-ME. 以 GPL-3.0-only 授权发布。</span>
-        <span>本程序按「原样」提供，不提供任何明示或默示担保。</span>
-      </div>
+      <div class="footer-bottom"><span>Copyright © 2026 Si-Yang-ME. 以 GPL-3.0-only 授权发布。</span><span>本程序按「原样」提供，不提供任何明示或默示担保。</span></div>
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <nav class="ios-tabbar" aria-label="快捷标签栏">
+    <div class="tabbar-inner">
+      <a href="index.html" class="active"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 20.5v-6h5v6" stroke="currentColor" stroke-width="1.8"/></svg><span>首页</span></a><a href="features.html" class=""><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/></svg><span>功能</span></a><a href="privacy.html" class=""><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6.5v5.2c0 5.1-3.3 8.4-8 9.8-4.7-1.4-8-4.7-8-9.8V6.5L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12.2 2.3 2.3 4.3-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>隐私</span></a><a href="download.html" class=""><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0-4.2-4.2M12 15l4.2-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17v1.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>下载</span></a>
+      <button type="button" id="moreTab"><svg viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></svg><span>更多</span></button>
+    </div>
+  </nav>
+
+  <div class="cmd-backdrop" id="cmdBackdrop" aria-hidden="true">
+    <div class="cmd-panel" role="dialog" aria-label="快速跳转">
+      <div class="cmd-input-row"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.2" stroke="currentColor" stroke-width="1.8"/><path d="m15.2 15.2 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="cmdInput" type="search" placeholder="搜索页面或操作…" autocomplete="off"><button class="cmd-esc" id="cmdEsc" type="button">ESC</button></div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true">
+    <div class="ios-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-grabber"></div>
+      <h2 class="sheet-title" id="sheetTitle"></h2>
+      <p class="sheet-desc" id="sheetDesc"></p>
+      <div id="sheetBody"></div>
+      <button class="btn btn-secondary btn-block sheet-close" type="button" id="sheetClose">完成</button>
+    </div>
+  </div>
+
+  <div class="island-toast" id="islandToast" role="status"><span class="toast-dot"></span><span></span></div>
+  <script src="/app.js" defer></script>
 </body>
 </html>
