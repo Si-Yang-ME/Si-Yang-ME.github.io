@@ -7,7 +7,7 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const page = document.body.dataset.page || "home";
   const RELEASE_API = "https://api.github.com/repos/Si-Yang-ME/qingzhou-browser/releases/latest";
-  const SITE_VERSION = "1.4.1";
+  const SITE_VERSION = "1.4.2";
   const CACHE_KEY = "qz-site-release-v" + SITE_VERSION;
   const APK_CACHE = "qz-apk-cache-v" + SITE_VERSION;
   const CACHE_TTL = 6 * 60 * 60 * 1000;
@@ -134,7 +134,7 @@
     ["devices.html", "设备适配", "手机 / 折叠屏 / 平板 / 手表"],
     ["download.html", "直接下载", "APK 直贴链接与 SHA-256 校验"],
     ["opensource.html", "开源与许可", "GPL-3.0 与模块架构"],
-    ["releases.html", "版本历史", "v1.4.1 及历史发行说明"],
+    ["releases.html", "版本历史", "v1.4.2 及历史发行说明"],
     ["guide.html", "使用指南", "手势、快捷键与常见问题"],
     ["security.html", "安全架构", "更新校验流水线与 WebView 防护"],
     ["about.html", "关于轻舟", "设计理念、技术栈与签名证书"],
@@ -535,7 +535,7 @@
     }
     function openModal() {
       if (!modal) return;
-      if (mVersion) mVersion.textContent = (($("dlVersion") && $("dlVersion").textContent) || "v1.4.1") + " · 正式签名 APK";
+      if (mVersion) mVersion.textContent = (($("dlVersion") && $("dlVersion").textContent) || "v1.4.2") + " · 正式签名 APK";
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
     }

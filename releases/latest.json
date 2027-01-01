@@ -1,9 +1,9 @@
 {
-  "version": "v1.4.1",
-  "title": "v1.4.1 — 更新提速、新功能与稳定性修复",
-  "notes": "四路并发更新检查 + 点击即时弹窗，0ms 下载进度窗；新增网页截图分享、下载管理与底部胶囊长按快捷操作；修复更新等待久与重复校验问题；修复底部胶囊选中对比度、主题图标、资料库与更新弹窗等 UI 显示问题。",
+  "version": "v1.4.2",
+  "title": "v1.4.2 — iOS 玻璃质感统一、自绘弹窗与功能回归修复",
+  "notes": "玻璃材质重做为 1dp 极细白边与通透蓝调磨砂，顶栏与底部 TabBar 收敛为单层胶囊；新增自绘 GlassDialog 替换 17 处标准对话框，保留系统字体；修复编辑书签取消不关闭、二级页返回按钮溢出、徽章越界与小屏弹窗溢出等 bug；全部功能核对无缺失。",
   "published_at": "2027-01-01T00:00:00Z",
-  "apk_url": "https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.4.1/qingzhou-browser-v1.4.1.apk",
-  "sha256": "d8627e047c7e038cb3bced14ec9135c3a098fe9f5199277fee0dc8639fc9deba",
-  "sha256_url": "https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.4.1/qingzhou-browser-v1.4.1.apk.sha256"
+  "apk_url": "https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.4.2/qingzhou-browser-v1.4.2.apk",
+  "sha256": "3cd3666db5bb8670fae443ae3ae25cd09e429f210b546191451c0a6adc215e01",
+  "sha256_url": "https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.4.2/qingzhou-browser-v1.4.2.apk.sha256"
 }
