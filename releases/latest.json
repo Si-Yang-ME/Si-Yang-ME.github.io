@@ -1,0 +1,9 @@
+{
+  "version": "v1.4.1",
+  "title": "v1.4.1 — 更新提速、新功能与稳定性修复",
+  "notes": "四路并发更新检查 + 点击即时弹窗，0ms 下载进度窗；新增网页截图分享、下载管理与底部胶囊长按快捷操作；修复更新等待久与重复校验问题。",
+  "published_at": "2027-01-01T00:00:00Z",
+  "apk_url": "https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.4.1/qingzhou-browser-v1.4.1.apk",
+  "sha256": "aded566899a53964353a5e9bb2782f8eaa4f7bafa5d8ea634f5e184b9f214302",
+  "sha256_url": "https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.4.1/qingzhou-browser-v1.4.1.apk.sha256"
+}
