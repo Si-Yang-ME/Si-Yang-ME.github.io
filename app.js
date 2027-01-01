@@ -109,7 +109,7 @@
     ["devices.html", "设备适配", "手机 / 折叠屏 / 平板 / 手表"],
     ["download.html", "直接下载", "APK 直贴链接与 SHA-256 校验"],
     ["opensource.html", "开源与许可", "GPL-3.0 与模块架构"],
-    ["releases.html", "版本历史", "v1.3.8 及历史发行说明"],
+    ["releases.html", "版本历史", "v1.3.9 及历史发行说明"],
     ["guide.html", "使用指南", "手势、快捷键与常见问题"],
     ["security.html", "安全架构", "更新校验流水线与 WebView 防护"],
     ["about.html", "关于轻舟", "设计理念、技术栈与签名证书"],
@@ -506,7 +506,7 @@
     }
     function openModal() {
       if (!modal) return;
-      if (mVersion) mVersion.textContent = (($("dlVersion") && $("dlVersion").textContent) || "v1.3.8") + " · 正式签名 APK";
+      if (mVersion) mVersion.textContent = (($("dlVersion") && $("dlVersion").textContent) || "v1.3.9") + " · 正式签名 APK";
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
     }
@@ -573,7 +573,7 @@
       return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("");
     }
     function cacheKey() {
-      const mirror = (btn && btn.dataset.mirror) || "/qingzhou-browser-v1.3.8.apk";
+      const mirror = (btn && btn.dataset.mirror) || "/qingzhou-browser-v1.3.9.apk";
       return location.origin + mirror;
     }
     async function readCached() {
