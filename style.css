@@ -607,6 +607,7 @@ html[data-theme="dark"] .device-frame { border-color: #636366; }
 .version-inner { padding: 0 18px 18px; font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
 .version-inner ul { padding-left: 20px; }
 .version-inner li + li { margin-top: 6px; }
+.version-inner code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; overflow-wrap: anywhere; }
 .version-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--blue); }
 
 /* ---------- Command Palette ---------- */
