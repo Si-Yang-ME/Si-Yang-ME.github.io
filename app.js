@@ -100,22 +100,6 @@
       openSheet(btn.dataset.sheetTitle || "", btn.dataset.sheetDesc || "", btn.dataset.sheet || "");
     });
   });
-  const moreTab = $("moreTab");
-  if (moreTab) moreTab.addEventListener("click", () => {
-    openSheet("更多页面", "轻舟官网完整导航",
-      '<div class="ios-group">' +
-      ['features.html|功能全景|液态玻璃、同签名更新与内置下载',
-       'privacy.html|隐私与合规|GDPR 明示同意与数据权利',
-       'devices.html|设备适配|手机、折叠屏、平板与手表',
-       'opensource.html|开源与许可|GPL-3.0 与 12 模块架构',
-       'releases.html|版本历史|全部发行说明与直链',
-       'guide.html|使用指南|手势、快捷键与技巧',
-       'security.html|安全架构|WebView 防护与更新校验',
-       'about.html|关于轻舟|设计理念与证书信息'].map((row) => {
-        const [href, title, sub] = row.split("|");
-        return `<a class="ios-cell" href="${href}"><div class="cell-body"><div class="cell-title">${title}</div><div class="cell-sub">${sub}</div></div><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
-      }).join("") + '</div>');
-  });
 
   /* ---------- Command Palette ---------- */
   const PAGES = [
@@ -243,14 +227,12 @@
     const shaAsset = assets.find((a) => /\.apk\.sha256$/i.test(a.name));
     const licenseAsset = assets.find((a) => /^LICENSE/i.test(a.name));
 
-    ["heroDownload", "downloadButton", "tabDownload"].forEach((id) => {
-      const a = $(id);
-      if (a) { a.href = apk.browser_download_url; a.setAttribute("download", apk.name); }
-    });
+    const btn = $("downloadButton");
+    if (btn) { btn.dataset.apk = apk.browser_download_url; btn.dataset.name = apk.name; }
     ["apkUrl", "apkUrlSecondary"].forEach((id) => { if ($(id)) $(id).textContent = apk.browser_download_url; });
     ["heroVersion", "dlVersionPlain"].forEach((id) => { if ($(id) && version) $(id).textContent = version; });
     ["heroSize", "heroSizeCard", "dlSize", "dlSizeSecondary"].forEach((id) => { if ($(id) && size) $(id).textContent = size; });
-    if ($("dlVersion")) $("dlVersion").textContent = tag || "v" + version;
+    ["dlVersion", "asRatingVersion"].forEach((id) => { if ($(id)) $(id).textContent = tag || "v" + version; });
     if (shaAsset && shaAsset.browser_download_url) {
       ["shaLink", "footerSha"].forEach((id) => { if ($(id)) $(id).href = shaAsset.browser_download_url; });
     }
@@ -493,5 +475,125 @@
     if (resetBtn) resetBtn.addEventListener("click", () => { current = 0; tamper = false; renderPipeline(); });
     stepEls.forEach((el, i) => el.addEventListener("click", () => { current = i; tamper = false; renderPipeline(); }));
     renderPipeline();
+  }
+
+  /* ---------- Page: Download — App Store product page ---------- */
+  if (page === "download") {
+    const btn = $("downloadButton");
+    const mini = $("asMiniGet");
+    const sticky = $("asSticky");
+    const meta = document.querySelector(".as-get-meta");
+    let dlState = "idle", pct = 0, dlTimer = 0;
+
+    function renderDl() {
+      if (!btn) return;
+      btn.classList.toggle("progress", dlState === "downloading");
+      btn.classList.toggle("done", dlState === "done");
+      const label = btn.querySelector(".as-get-label");
+      if (label) label.textContent = dlState === "done" ? "打开" : "获取";
+      if (dlState === "downloading" && !btn.querySelector(".as-progress-ring")) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("class", "as-progress-ring");
+        svg.setAttribute("viewBox", "0 0 38 38");
+        svg.innerHTML = '<circle class="ring-bg" cx="19" cy="19" r="16"></circle><circle class="ring-fg" cx="19" cy="19" r="16"></circle>';
+        btn.appendChild(svg);
+      }
+      const ring = btn.querySelector(".ring-fg");
+      if (ring) ring.style.strokeDashoffset = String(100.53 * (1 - pct / 100));
+      if (mini) {
+        mini.textContent = dlState === "downloading" ? Math.round(pct) + "%" : dlState === "done" ? "打开" : "获取";
+        mini.classList.toggle("done", dlState === "done");
+      }
+      if (meta) {
+        const size = ($("dlSize") && $("dlSize").textContent) || "5.2 MB";
+        meta.innerHTML = dlState === "downloading"
+          ? "<span>正在下载… " + Math.round(pct) + "%</span><span>" + size + "</span>"
+          : dlState === "done"
+            ? "<span>下载完成 · 点击查看安装步骤</span><span>" + size + "</span>"
+            : "<span>免费 · 开源</span><span>" + size + "</span>";
+      }
+    }
+    function startDownload() {
+      if (!btn) return;
+      if (dlState === "downloading") return;
+      if (dlState === "done") {
+        openSheet("安装轻舟浏览器", "下载已完成，按以下步骤安装正式签名 APK",
+          '<div class="ios-group">' +
+          '<div class="ios-cell"><div class="cell-body"><div class="cell-title">1 · 打开已下载的 APK</div><div class="cell-sub">在文件管理器或浏览器下载列表中找到 ' + (btn.dataset.name || "qingzhou-browser.apk") + '</div></div></div>' +
+          '<div class="ios-cell"><div class="cell-body"><div class="cell-title">2 · 允许安装未知应用</div><div class="cell-sub">仅对当前浏览器授予一次安装权限</div></div></div>' +
+          '<div class="ios-cell"><div class="cell-body"><div class="cell-title">3 · 复核 SHA-256</div><div class="cell-sub">校验值见本页「直接下载与校验」区块</div></div></div>' +
+          '</div>');
+        return;
+      }
+      const url = btn.dataset.apk;
+      if (!url) return;
+      const a = document.createElement("a");
+      a.href = url; a.download = btn.dataset.name || "qingzhou-browser.apk";
+      document.body.appendChild(a); a.click(); a.remove();
+      dlState = "downloading"; pct = 4;
+      renderDl();
+      toast("已开始下载正式签名 APK");
+      dlTimer = window.setInterval(() => {
+        pct = Math.min(100, pct + 7 + Math.random() * 9);
+        if (pct >= 100) {
+          window.clearInterval(dlTimer);
+          dlState = "done";
+          toast("下载完成 · 点击「打开」查看安装步骤");
+        }
+        renderDl();
+      }, 140);
+    }
+    if (btn) btn.addEventListener("click", startDownload);
+    if (mini) mini.addEventListener("click", startDownload);
+    renderDl();
+
+    const share = $("asShare");
+    if (share) share.addEventListener("click", async () => {
+      try {
+        if (navigator.share) await navigator.share({ title: "轻舟浏览器 — 获取应用", url: location.href });
+        else { await copyText(location.href); toast("页面链接已复制"); }
+      } catch (_) {}
+    });
+
+    const track = $("asShotsTrack");
+    const dots = $("asShotsDots");
+    const shots = track ? $$(".as-shot", track) : [];
+    if (track && dots && shots.length) {
+      const gap = 16;
+      shots.forEach((_, i) => {
+        const d = document.createElement("span");
+        if (i === 0) d.classList.add("active");
+        d.addEventListener("click", () => track.scrollTo({ left: i * (shots[0].offsetWidth + gap), behavior: "smooth" }));
+        dots.appendChild(d);
+      });
+      track.addEventListener("scroll", () => {
+        const idx = Math.max(0, Math.min(shots.length - 1, Math.round(track.scrollLeft / (shots[0].offsetWidth + gap))));
+        $$("span", dots).forEach((d, i) => d.classList.toggle("active", i === idx));
+      }, { passive: true });
+      const step = (dir) => {
+        const cur = Math.round(track.scrollLeft / (shots[0].offsetWidth + gap));
+        const target = Math.max(0, Math.min(shots.length - 1, cur + dir));
+        track.scrollTo({ left: target * (shots[0].offsetWidth + gap), behavior: "smooth" });
+      };
+      const prev = $("asShotPrev"), next = $("asShotNext");
+      if (prev) prev.addEventListener("click", () => step(-1));
+      if (next) next.addEventListener("click", () => step(1));
+    }
+
+    const desc = $("asDescBody"), more = $("asDescMore");
+    if (desc && more) {
+      desc.classList.add("collapsed");
+      more.addEventListener("click", () => {
+        const collapsed = desc.classList.toggle("collapsed");
+        more.textContent = collapsed ? "更多" : "收起";
+        more.setAttribute("aria-expanded", String(!collapsed));
+      });
+    }
+
+    if (sticky) window.addEventListener("scroll", () => {
+      const show = window.scrollY > 220;
+      sticky.classList.toggle("show", show);
+      sticky.setAttribute("aria-hidden", String(!show));
+    }, { passive: true });
   }
 })();
