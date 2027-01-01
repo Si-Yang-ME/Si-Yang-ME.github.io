@@ -7,8 +7,33 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const page = document.body.dataset.page || "home";
   const RELEASE_API = "https://api.github.com/repos/Si-Yang-ME/qingzhou-browser/releases/latest";
-  const CACHE_KEY = "qz-site-release";
+  const SITE_VERSION = "1.3.9";
+  const CACHE_KEY = "qz-site-release-v" + SITE_VERSION;
+  const APK_CACHE = "qz-apk-cache-v" + SITE_VERSION;
   const CACHE_TTL = 6 * 60 * 60 * 1000;
+
+  function versionAtLeast(v, min) {
+    const parts = (s) => String(s || "").replace(/^v/i, "").split(/[.-]/).map((n) => parseInt(n, 10) || 0);
+    const a = parts(v), b = parts(min);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const x = a[i] || 0, y = b[i] || 0;
+      if (x !== y) return x > y;
+    }
+    return true;
+  }
+  function purgeLegacyCaches() {
+    try {
+      Object.keys(localStorage)
+        .filter((k) => k === "qz-site-release" || (k.startsWith("qz-site-release-") && k !== CACHE_KEY))
+        .forEach((k) => localStorage.removeItem(k));
+    } catch (_) {}
+    if ("caches" in window) {
+      caches.keys()
+        .then((keys) => Promise.all(keys.filter((k) => k.startsWith("qz-apk-cache") && k !== APK_CACHE).map((k) => caches.delete(k))))
+        .catch(() => {});
+    }
+  }
+  purgeLegacyCaches();
 
   /* ---------- Appearance (iOS light / dark) ---------- */
   const THEME_KEY = "qz-site-theme";
@@ -218,6 +243,7 @@
   }
   function applyDownloadAssets(release) {
     if (!release || !Array.isArray(release.assets)) return;
+    if (!versionAtLeast(release.tag_name, SITE_VERSION)) return;
     const assets = release.assets;
     const apk = assets.find((a) => /\.apk$/i.test(a.name));
     if (!apk || !apk.browser_download_url) return;
@@ -248,15 +274,19 @@
     fetch(RELEASE_API, { headers: { Accept: "application/vnd.github+json" } })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
+        if (!versionAtLeast(data && data.tag_name, SITE_VERSION)) return;
         applyDownloadAssets(data);
-        if (data) { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (_) {} }
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (_) {}
       })
       .catch(() => {});
   }
   let cached = null;
   try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (_) {}
-  if (cached && Date.now() - cached.ts < CACHE_TTL && cached.data) applyDownloadAssets(cached.data);
-  else syncRelease();
+  if (cached && Date.now() - cached.ts < CACHE_TTL && cached.data && versionAtLeast(cached.data.tag_name, SITE_VERSION)) {
+    applyDownloadAssets(cached.data);
+  } else {
+    syncRelease();
+  }
 
   /* ---------- Segmented control ---------- */
   $$(".ios-segmented").forEach((seg) => {
@@ -493,7 +523,6 @@
     const mClose = $("dlModalClose");
     const mVersion = $("dlModalVersion");
 
-    const APK_CACHE = "qz-apk-cache-v1";
     let dlState = "idle", pct = 0, cachedBlob = null, busy = false, objectUrl = "";
 
     const expectedSha = () => (($("apkSha") && $("apkSha").textContent) || "").trim().toLowerCase();
@@ -573,8 +602,8 @@
       return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("");
     }
     function cacheKey() {
-      const mirror = (btn && btn.dataset.mirror) || "/qingzhou-browser-v1.3.9.apk";
-      return location.origin + mirror;
+      const mirror = (btn && btn.dataset.mirror) || "/qingzhou-browser-v" + SITE_VERSION + ".apk";
+      return location.origin + mirror + "#" + expectedSha();
     }
     async function readCached() {
       if (!("caches" in window)) return null;
@@ -584,6 +613,8 @@
         if (!hit) return null;
         const blob = await hit.blob();
         const want = expectedSha();
+        const headerSha = (hit.headers.get("X-QZ-SHA256") || "").toLowerCase();
+        if (want && headerSha && headerSha !== want) { await cache.delete(cacheKey()); return null; }
         if (want) {
           const digest = await sha256Hex(blob);
           if (digest && digest !== want) { await cache.delete(cacheKey()); return null; }
