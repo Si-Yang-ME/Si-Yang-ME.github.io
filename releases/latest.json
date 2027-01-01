@@ -1,9 +1,9 @@
 {
-  "version": "v1.5.0",
-  "title": "v1.5.0 — 交互修复、标签页重做与视觉统一",
-  "notes": "修复常访站点与页面链接点不动；重做自绘标签管理面板，补齐新建、无痕、搜索与批量关闭；消除青色描边、顶栏硬边与弹窗透底，统一 iOS 视觉；隐私文案更自然易懂，保留 GDPR/ePrivacy 明示同意与数据导出删除。",
+  "version": "v1.5.1",
+  "title": "v1.5.1 — 安全加固、逻辑修复与 UI 一致性治理",
+  "notes": "取消 HTTPS 失败后自动降级明文 HTTP 并固定关键主机；安装前强制复核 SHA-256、ZIP 完整性、包名与同签名证书；修复导航状态、内部协议越权、GDPR 导出版本号与下载目录兜底；更新弹窗统一近不透明玻璃并限高。18 套件 / 116 单测通过，Lint 0 Error。",
   "published_at": "2027-01-01T00:00:00Z",
-  "apk_url": "https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.5.0/qingzhou-browser-v1.5.0.apk",
-  "sha256": "c05c2a487fe5d720ec706e910aa28c259f8b4498e04e3bbeed551b6f96da9c5f",
-  "sha256_url": "https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.5.0/qingzhou-browser-v1.5.0.apk.sha256"
+  "apk_url": "https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.5.1/qingzhou-browser-v1.5.1.apk",
+  "sha256": "2cba61faa917ddf6256ab21fe98d737061353c9b7352e1e8304363d8e22605e9",
+  "sha256_url": "https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.5.1/qingzhou-browser-v1.5.1.apk.sha256"
 }

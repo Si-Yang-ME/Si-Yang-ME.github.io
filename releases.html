@@ -46,8 +46,13 @@
 
     <section class="section container">
       <p class="section-caption">延续 Linux 内核风格版本命名，所有正式 APK 均使用同一签名证书（CN=si-yang-me）。点击版本展开详情。</p>
-      <div class="version-card open">
-      <button class="version-head" type="button"><span class="version-tag">v1.5.0</span><span class="version-date">2027-01-01 · 交互修复、标签页重做与视觉统一</span><span class="badge badge-green">最新</span><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="version-card open">
+      <button class="version-head" type="button"><span class="version-tag">v1.5.1</span><span class="version-date">2027-01-01 · 安全加固、逻辑修复与 UI 一致性治理</span><span class="badge badge-green">最新</span><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="version-body"><div><div class="version-inner"><ul><li>取消 HTTPS 失败后自动降级明文 HTTP，不再记忆「不加密」主机；关键主机固定 HTTPS，页面与下载均禁止加密降级</li><li>安装更新前强制复核已保存的 SHA-256、ZIP 完整性、包名与同签名证书；压缩包增加条目与解压上限，防压缩炸弹</li><li>修复底部导航状态错位、任意网页触发内部协议、GDPR 导出版本号失真与下载目录兜底不匹配；更新弹窗统一为近不透明玻璃并限高</li><li>18 个测试套件 / 116 条单元测试通过，Lint 0 Error；保留 GDPR/ePrivacy 明示同意、数据导出与一键删除</li><li>当前 APK SHA-256：<code>2cba61faa917ddf6256ab21fe98d737061353c9b7352e1e8304363d8e22605e9</code></li></ul>
+        <div class="version-links"><a href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/tag/v1.5.1" target="_blank" rel="noopener">发行说明 ↗</a><a href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.5.1/qingzhou-browser-v1.5.1.apk" target="_blank" rel="noopener">APK 直链 ↗</a></div>
+      </div></div></div>
+    </div><div class="version-card ">
+      <button class="version-head" type="button"><span class="version-tag">v1.5.0</span><span class="version-date">2027-01-01 · 交互修复、标签页重做与视觉统一</span><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="version-body"><div><div class="version-inner"><ul><li>修复常访站点与页面链接点不动：起始页导航由应用显式接管，网页标题不再错误显示为「主页」</li><li>标签页界面重做：自绘 iOS 面板取代重叠的底层弹窗，补齐新建、无痕新建、搜索、关闭其他与关闭全部</li><li>消除刺眼青色描边与顶栏下方硬边，顶栏图标与底部标签栏改为柔和统一的 iOS 层次，弹窗不再透底</li><li>隐私报告、关于与操作文案改为自然易懂的中文；保留 GDPR / ePrivacy 明示同意、撤回与数据导出/删除</li><li>当前 APK SHA-256：<code>c05c2a487fe5d720ec706e910aa28c259f8b4498e04e3bbeed551b6f96da9c5f</code></li></ul>
         <div class="version-links"><a href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/tag/v1.5.0" target="_blank" rel="noopener">发行说明 ↗</a><a href="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.5.0/qingzhou-browser-v1.5.0.apk" target="_blank" rel="noopener">APK 直链 ↗</a></div>
       </div></div></div>
