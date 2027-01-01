@@ -58,7 +58,7 @@
         <p class="as-subtitle">快，且自在。原生 Android 液态玻璃浏览器。</p>
         <p class="as-dev">Si-Yang-ME <span class="as-verified" title="开源认证开发者">✓ 已认证</span></p>
         <div class="as-hero-cta">
-          <button class="as-get-btn" id="downloadButton" type="button" data-apk="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk" data-name="qingzhou-browser-v1.3.8.apk"><span class="as-get-label">获取</span></button>
+          <button class="as-get-btn" id="downloadButton" type="button" data-apk="https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk" data-mirror="/qingzhou-browser-v1.3.8.apk" data-name="qingzhou-browser-v1.3.8.apk"><span class="as-get-label">获取</span></button>
           <div class="as-get-meta"><span>免费 · 开源</span><span id="dlSize">5.2 MB</span></div>
         </div>
       </div>
@@ -170,7 +170,7 @@
 
     <section class="section container" id="verify">
       <h2 class="section-title">直接下载与校验</h2>
-      <p class="section-caption">所有校验信息公开可查。点击上方「获取」或复制直贴链接到手机浏览器打开，即可安装正式签名 APK。</p>
+      <p class="section-caption">点击「获取」会从本站服务器真实拉取完整 APK 到浏览器缓存，校验 SHA-256 后弹出下载窗口直接保存；若缓存通道不可用，则自动改为 HTTP 直链下载。所有校验信息公开可查。</p>
       <div class="download-panel reveal">
         <h3>直贴下载链接</h3>
         <div class="link-box"><code id="apkUrl">https://github.com/Si-Yang-ME/qingzhou-browser/releases/download/v1.3.8/qingzhou-browser-v1.3.8.apk</code><button class="copy-btn" type="button" data-copy="apkUrl">复制链接</button></div>
@@ -194,7 +194,7 @@
       <div class="section">
         <h2 class="section-title">安装步骤</h2>
         <div class="ios-group" data-exclusive="true">
-          <div class="accordion-item open"><button class="accordion-trigger" type="button">1 · 点击「获取」开始下载<span class="acc-chevron"><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="accordion-body"><div><p>点击「获取」后浏览器会直接下载 GitHub Releases 的官方正式签名 APK；也可复制直贴链接发送到手机后打开。</p></div></div></div>
+          <div class="accordion-item open"><button class="accordion-trigger" type="button">1 · 点击「获取」拉取并保存<span class="acc-chevron"><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="accordion-body"><div><p>点击「获取」后，页面从本站服务器真实流式拉取完整 APK 并写入浏览器缓存，核对 SHA-256 后弹出下载窗口直接保存；缓存通道不可用时自动降级为 GitHub Releases HTTP 直链下载。也可复制下方直贴链接发送到手机后打开。</p></div></div></div>
           <div class="accordion-item"><button class="accordion-trigger" type="button">2 · 允许安装未知来源应用<span class="acc-chevron"><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="accordion-body"><div><p>Android 8.0 及以上系统会提示为当前浏览器开启「安装未知应用」权限，仅授予你正在使用的浏览器即可。</p></div></div></div>
           <div class="accordion-item"><button class="accordion-trigger" type="button">3 · 完成明示同意<span class="acc-chevron"><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="accordion-body"><div><p>首次启动显示隐私偏好闸门，四项可选处理默认全关。作出选择后才创建 WebView、写入站点存储或发起更新检查。</p></div></div></div>
           <div class="accordion-item"><button class="accordion-trigger" type="button">4 · 后续同签名自动更新<span class="acc-chevron"><svg class="cell-chevron" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div class="accordion-body"><div><p>在你同意自动检查更新后，启动时从 GitHub Releases 获取新版本，应用内下载并校验 SHA-256、ZIP CRC 与签名指纹后安装。</p></div></div></div>
@@ -229,6 +229,26 @@
       <p class="sheet-desc" id="sheetDesc"></p>
       <div id="sheetBody"></div>
       <button class="btn btn-secondary btn-block sheet-close" type="button" id="sheetClose">完成</button>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="dlModal" aria-hidden="true">
+    <div class="ios-sheet dl-sheet" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+      <div class="sheet-grabber"></div>
+      <div class="dl-sheet-head">
+        <img class="dl-sheet-icon" src="/icon-192.png" alt="" width="56" height="56">
+        <div><h3 id="dlModalTitle">轻舟浏览器</h3><p id="dlModalVersion">v1.3.8 · 正式签名 APK</p></div>
+      </div>
+      <div class="dl-status" id="dlModalStatus">正在从服务器拉取安装包到缓存…</div>
+      <div class="dl-bytes" id="dlModalBytes">0 B / 5.2 MB</div>
+      <div class="dl-progress-track"><div class="dl-progress-fill" id="dlModalFill"></div></div>
+      <div class="dl-verify" id="dlModalVerify">准备建立安全连接…</div>
+      <div class="dl-actions">
+        <button class="btn btn-primary btn-block" id="dlModalSave" type="button" disabled>正在准备…</button>
+        <button class="btn btn-secondary btn-block" id="dlModalHttp" type="button">改用 HTTP 直接下载</button>
+      </div>
+      <p class="dl-hint">文件先完整拉取并校验再保存，避免安装包损坏；再次点击「获取」将直接复用缓存，不会重复下载。</p>
+      <button class="btn btn-secondary btn-block sheet-close" id="dlModalClose" type="button">关闭</button>
     </div>
   </div>
 

@@ -228,7 +228,7 @@
     const licenseAsset = assets.find((a) => /^LICENSE/i.test(a.name));
 
     const btn = $("downloadButton");
-    if (btn) { btn.dataset.apk = apk.browser_download_url; btn.dataset.name = apk.name; }
+    if (btn) { btn.dataset.apk = apk.browser_download_url; btn.dataset.name = apk.name; btn.dataset.mirror = "/" + apk.name; }
     ["apkUrl", "apkUrlSecondary"].forEach((id) => { if ($(id)) $(id).textContent = apk.browser_download_url; });
     ["heroVersion", "dlVersionPlain"].forEach((id) => { if ($(id) && version) $(id).textContent = version; });
     ["heroSize", "heroSizeCard", "dlSize", "dlSizeSecondary"].forEach((id) => { if ($(id) && size) $(id).textContent = size; });
@@ -477,74 +477,232 @@
     renderPipeline();
   }
 
-  /* ---------- Page: Download — App Store product page ---------- */
+  /* ---------- Page: Download — App Store product page + real cached download ---------- */
   if (page === "download") {
     const btn = $("downloadButton");
     const mini = $("asMiniGet");
     const sticky = $("asSticky");
     const meta = document.querySelector(".as-get-meta");
-    let dlState = "idle", pct = 0, dlTimer = 0;
+    const modal = $("dlModal");
+    const mStatus = $("dlModalStatus");
+    const mBytes = $("dlModalBytes");
+    const mFill = $("dlModalFill");
+    const mVerify = $("dlModalVerify");
+    const mSave = $("dlModalSave");
+    const mHttp = $("dlModalHttp");
+    const mClose = $("dlModalClose");
+    const mVersion = $("dlModalVersion");
 
+    const APK_CACHE = "qz-apk-cache-v1";
+    let dlState = "idle", pct = 0, cachedBlob = null, busy = false, objectUrl = "";
+
+    const expectedSha = () => (($("apkSha") && $("apkSha").textContent) || "").trim().toLowerCase();
+    const apkName = () => (btn && btn.dataset.name) || "qingzhou-browser.apk";
+    function fmtBytes(n) {
+      if (!Number.isFinite(n) || n < 0) return "0 B";
+      if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(2) + " MB";
+      if (n >= 1024) return (n / 1024).toFixed(1) + " KB";
+      return n + " B";
+    }
+    function openModal() {
+      if (!modal) return;
+      if (mVersion) mVersion.textContent = (($("dlVersion") && $("dlVersion").textContent) || "v1.3.8") + " · 正式签名 APK";
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+    function closeModal() {
+      if (!modal) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+    function setModalProgress(received, total, label) {
+      const p = total > 0 ? Math.min(100, (received / total) * 100) : 0;
+      if (mStatus && label) mStatus.textContent = label;
+      if (mBytes) mBytes.textContent = fmtBytes(received) + (total > 0 ? " / " + fmtBytes(total) : "");
+      if (mFill) mFill.style.width = p.toFixed(1) + "%";
+      pct = p;
+      renderDl();
+    }
     function renderDl() {
       if (!btn) return;
       btn.classList.toggle("progress", dlState === "downloading");
       btn.classList.toggle("done", dlState === "done");
+      const ring = btn.querySelector(".as-progress-ring");
+      if (dlState !== "downloading" && ring) ring.remove();
       const label = btn.querySelector(".as-get-label");
-      if (label) label.textContent = dlState === "done" ? "打开" : "获取";
-      if (dlState === "downloading" && !btn.querySelector(".as-progress-ring")) {
-        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        svg.setAttribute("class", "as-progress-ring");
-        svg.setAttribute("viewBox", "0 0 38 38");
-        svg.innerHTML = '<circle class="ring-bg" cx="19" cy="19" r="16"></circle><circle class="ring-fg" cx="19" cy="19" r="16"></circle>';
-        btn.appendChild(svg);
-      }
-      const ring = btn.querySelector(".ring-fg");
-      if (ring) ring.style.strokeDashoffset = String(100.53 * (1 - pct / 100));
+      if (label) label.textContent = dlState === "done" ? "保存" : dlState === "downloading" ? Math.round(pct) + "%" : "获取";
       if (mini) {
-        mini.textContent = dlState === "downloading" ? Math.round(pct) + "%" : dlState === "done" ? "打开" : "获取";
+        mini.textContent = dlState === "downloading" ? Math.round(pct) + "%" : dlState === "done" ? "保存" : "获取";
         mini.classList.toggle("done", dlState === "done");
       }
       if (meta) {
         const size = ($("dlSize") && $("dlSize").textContent) || "5.2 MB";
         meta.innerHTML = dlState === "downloading"
-          ? "<span>正在下载… " + Math.round(pct) + "%</span><span>" + size + "</span>"
+          ? "<span>正在拉取到缓存… " + Math.round(pct) + "%</span><span>" + size + "</span>"
           : dlState === "done"
-            ? "<span>下载完成 · 点击查看安装步骤</span><span>" + size + "</span>"
+            ? "<span>已缓存 · 点击保存 APK</span><span>" + size + "</span>"
             : "<span>免费 · 开源</span><span>" + size + "</span>";
       }
     }
-    function startDownload() {
-      if (!btn) return;
-      if (dlState === "downloading") return;
-      if (dlState === "done") {
-        openSheet("安装轻舟浏览器", "下载已完成，按以下步骤安装正式签名 APK",
-          '<div class="ios-group">' +
-          '<div class="ios-cell"><div class="cell-body"><div class="cell-title">1 · 打开已下载的 APK</div><div class="cell-sub">在文件管理器或浏览器下载列表中找到 ' + (btn.dataset.name || "qingzhou-browser.apk") + '</div></div></div>' +
-          '<div class="ios-cell"><div class="cell-body"><div class="cell-title">2 · 允许安装未知应用</div><div class="cell-sub">仅对当前浏览器授予一次安装权限</div></div></div>' +
-          '<div class="ios-cell"><div class="cell-body"><div class="cell-title">3 · 复核 SHA-256</div><div class="cell-sub">校验值见本页「直接下载与校验」区块</div></div></div>' +
-          '</div>');
-        return;
-      }
-      const url = btn.dataset.apk;
+    function saveBlob(blob, name) {
+      if (!blob) return false;
+      try {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        objectUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = objectUrl; a.download = name || apkName();
+        document.body.appendChild(a); a.click(); a.remove();
+        window.setTimeout(() => { if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = ""; } }, 60000);
+        return true;
+      } catch (_) { return false; }
+    }
+    function httpDownload() {
+      const url = (btn && btn.dataset.apk) || "";
       if (!url) return;
       const a = document.createElement("a");
-      a.href = url; a.download = btn.dataset.name || "qingzhou-browser.apk";
+      a.href = url; a.download = apkName(); a.rel = "noopener";
       document.body.appendChild(a); a.click(); a.remove();
-      dlState = "downloading"; pct = 4;
-      renderDl();
-      toast("已开始下载正式签名 APK");
-      dlTimer = window.setInterval(() => {
-        pct = Math.min(100, pct + 7 + Math.random() * 9);
-        if (pct >= 100) {
-          window.clearInterval(dlTimer);
-          dlState = "done";
-          toast("下载完成 · 点击「打开」查看安装步骤");
+      if (mStatus) mStatus.textContent = "缓存通道不可用，已切换为 HTTP 直接下载";
+      if (mVerify) { mVerify.className = "dl-verify"; mVerify.textContent = "正在通过 HTTPS 从 GitHub Releases 下载 " + apkName(); }
+      toast("已切换为 HTTP 直接下载");
+    }
+    async function sha256Hex(blob) {
+      if (!window.crypto || !crypto.subtle) return "";
+      const buf = await blob.arrayBuffer();
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    function cacheKey() {
+      const mirror = (btn && btn.dataset.mirror) || "/qingzhou-browser-v1.3.8.apk";
+      return location.origin + mirror;
+    }
+    async function readCached() {
+      if (!("caches" in window)) return null;
+      try {
+        const cache = await caches.open(APK_CACHE);
+        const hit = await cache.match(cacheKey());
+        if (!hit) return null;
+        const blob = await hit.blob();
+        const want = expectedSha();
+        if (want) {
+          const digest = await sha256Hex(blob);
+          if (digest && digest !== want) { await cache.delete(cacheKey()); return null; }
+          return { blob, digest, fromCache: true };
         }
+        return { blob, digest: "", fromCache: true };
+      } catch (_) { return null; }
+    }
+    async function fetchAndCache(onProgress) {
+      const mirror = (btn && btn.dataset.mirror) || "";
+      if (!mirror) throw new Error("no mirror");
+      const res = await fetch(mirror, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const total = Number(res.headers.get("Content-Length")) || 0;
+      const chunks = [];
+      let received = 0;
+      if (res.body && res.body.getReader) {
+        const reader = res.body.getReader();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.length;
+          onProgress(received, total);
+        }
+      } else {
+        const buf = await res.arrayBuffer();
+        chunks.push(new Uint8Array(buf));
+        received = buf.byteLength;
+        onProgress(received, total || received);
+      }
+      const blob = new Blob(chunks, { type: "application/vnd.android.package-archive" });
+      if (total && received !== total) throw new Error("size mismatch");
+      const digest = await sha256Hex(blob);
+      const want = expectedSha();
+      if (want && digest && digest !== want) throw new Error("sha256 mismatch");
+      if ("caches" in window) {
+        try {
+          const cache = await caches.open(APK_CACHE);
+          await cache.put(cacheKey(), new Response(blob, {
+            headers: { "Content-Type": "application/vnd.android.package-archive", "X-QZ-SHA256": digest }
+          }));
+        } catch (_) { /* 缓存写入失败仍可直接保存 */ }
+      }
+      return { blob, digest, fromCache: false };
+    }
+    async function prepareDownload() {
+      if (busy) return;
+      busy = true;
+      dlState = "downloading"; pct = 0;
+      openModal();
+      renderDl();
+      if (mSave) { mSave.disabled = true; mSave.textContent = "正在准备…"; }
+      if (mFill) { mFill.classList.remove("done"); mFill.style.width = "0%"; }
+      if (mStatus) mStatus.textContent = "正在从服务器拉取安装包到缓存…";
+      if (mBytes) mBytes.textContent = "0 B / " + (($("dlSize") && $("dlSize").textContent) || "5.2 MB");
+      if (mVerify) { mVerify.className = "dl-verify"; mVerify.textContent = "正在建立安全连接…"; }
+      try {
+        let result = await readCached();
+        if (result) {
+          setModalProgress(result.blob.size, result.blob.size, "已从缓存读取完整安装包");
+        } else {
+          result = await fetchAndCache((received, total) => {
+            setModalProgress(received, total, "正在从服务器拉取安装包到缓存…");
+          });
+        }
+        cachedBlob = result.blob;
+        dlState = "done"; pct = 100;
         renderDl();
-      }, 140);
+        if (mFill) { mFill.classList.add("done"); mFill.style.width = "100%"; }
+        if (mStatus) mStatus.textContent = result.fromCache ? "缓存已就绪，可直接保存安装包" : "安装包已完整拉取并写入缓存";
+        if (mBytes) mBytes.textContent = fmtBytes(result.blob.size) + " / " + fmtBytes(result.blob.size);
+        const want = expectedSha();
+        if (result.digest) {
+          const ok = !want || result.digest === want;
+          if (mVerify) {
+            mVerify.className = "dl-verify " + (ok ? "ok" : "err");
+            mVerify.textContent = (ok ? "✓ SHA-256 校验通过：" : "✕ SHA-256 不匹配：") + result.digest;
+          }
+          if (!ok) { cachedBlob = null; throw new Error("sha256 mismatch"); }
+        } else if (mVerify) {
+          mVerify.className = "dl-verify";
+          mVerify.textContent = "已完整下载 " + fmtBytes(result.blob.size) + "（当前环境不支持 WebCrypto，可在下方核对 SHA-256）";
+        }
+        if (mSave) { mSave.disabled = false; mSave.textContent = "保存 APK 到设备"; }
+        toast("已缓存 · 正在保存 APK");
+        saveBlob(cachedBlob, apkName());
+        if (mStatus) mStatus.textContent = "已弹出保存窗口 · 可再次点击保存";
+      } catch (err) {
+        cachedBlob = null;
+        dlState = "idle"; pct = 0;
+        renderDl();
+        if (mFill) mFill.classList.remove("done");
+        if (mSave) { mSave.disabled = true; mSave.textContent = "缓存不可用"; }
+        if (mVerify) { mVerify.className = "dl-verify err"; mVerify.textContent = "缓存拉取失败：" + (err && err.message ? err.message : "网络异常"); }
+        // 这一步不行就直接 HTTP 下载
+        httpDownload();
+      } finally {
+        busy = false;
+      }
+    }
+    function startDownload() {
+      if (busy || dlState === "downloading") return;
+      if (dlState === "done" && cachedBlob) {
+        openModal();
+        if (mStatus) mStatus.textContent = "缓存已就绪，可直接保存安装包";
+        saveBlob(cachedBlob, apkName());
+        return;
+      }
+      prepareDownload();
     }
     if (btn) btn.addEventListener("click", startDownload);
     if (mini) mini.addEventListener("click", startDownload);
+    if (mSave) mSave.addEventListener("click", () => {
+      if (cachedBlob) { saveBlob(cachedBlob, apkName()); toast("已保存 APK"); }
+    });
+    if (mHttp) mHttp.addEventListener("click", httpDownload);
+    if (mClose) mClose.addEventListener("click", closeModal);
+    if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
     renderDl();
 
     const share = $("asShare");
